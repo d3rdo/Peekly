@@ -1,10 +1,10 @@
 # Credits и сторонние компоненты
 
-Spyglass Prettified — неофициальный форк [TG Spyglass](https://github.com/Denis201-Git/TGSpyglass). Спасибо автору оригинала и всем, кто делал исходный проект.
+Peekly — неофициальный форк [TG Spyglass](https://github.com/Denis201-Git/TGSpyglass). Спасибо автору оригинала и всем, кто делал исходный проект.
 
 ## Проект и лицензия
 - **TG Spyglass** (original project): https://github.com/Denis201-Git/TGSpyglass — лицензия **GPL-3.0-only**.
-- **Spyglass Prettified** (этот форк): распространяется под **GPL-3.0-only**, см. [LICENSE](LICENSE). Проект не связан с Telegram, не аффилирован с Telegram и не одобрен автором оригинала.
+- **Peekly** (этот форк): распространяется под **GPL-3.0-only**, см. [LICENSE](LICENSE). Проект не связан с Telegram, не аффилирован с Telegram и не одобрен автором оригинала.
 
 ## Библиотеки Android / Kotlin
 - AndroidX / Jetpack Compose, Material3, Activity Compose, Navigation Compose, Lifecycle, Core KTX, Room, Paging, DataStore — **Apache License 2.0**.
@@ -27,7 +27,7 @@ Spyglass Prettified — неофициальный форк [TG Spyglass](https:
 
 ## Иконки и графика
 - Векторные иконки интерфейса основаны на Material Design Icons — **Apache License 2.0**.
-- Иконка приложения и splash-цвета — из исходного проекта/форка.
+- Иконка приложения Peekly (белый призрак за круглым стеклом) — оригинальная векторная adaptive-иконка этого форка; splash-цвета — из палитры форка.
 
 ## Инструменты сборки
 - Android Gradle Plugin, Gradle, Kotlin Compose Compiler, KSP — **Apache License 2.0**.

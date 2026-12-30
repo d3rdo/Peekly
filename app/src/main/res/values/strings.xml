@@ -1,6 +1,6 @@
 <resources>
 
-    <string name="app_name">Spyglass Prettified</string>
+    <string name="app_name">Peekly</string>
 
     <string name="channels">Channels</string>
     <string name="settings">Settings</string>

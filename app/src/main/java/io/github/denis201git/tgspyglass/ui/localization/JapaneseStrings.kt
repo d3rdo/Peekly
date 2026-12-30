@@ -31,7 +31,7 @@ object JapaneseStrings : AppStrings {
     override val videos = "動画"
     override val files = "ファイル"
     override val version = "バージョン"
-    override val appName = "Spyglass Prettified"
+    override val appName = "Peekly"
     override val copy = "コピー"
     override val copied = "クリップボードにコピーしました"
     override val videoPlayerNotFound = "動画を再生できません"
