@@ -1,6 +1,6 @@
-Spyglass Prettified は、TG Spyglass の非公式・無料・オープンソースの Android フォークで、Telegram の公開チャンネルを閲覧するためのアプリです。公開プレビュー t.me/s/<channel> を読み込み、メッセージをローカルに保存します。Telegram アカウントや API キーは不要です。
+Peekly は、TG Spyglass の非公式・無料・オープンソースの Android フォークで、Telegram の公開チャンネルを閲覧するためのアプリです。公開プレビュー t.me/s/<channel> を読み込み、メッセージをローカルに保存します。Telegram アカウントや API キーは不要です。
 
-Spyglass Prettified は Telegram および元の TG Spyglass 作者とは提携しておらず、承認も受けていません。
+Peekly は Telegram および元の TG Spyglass 作者とは提携しておらず、承認も受けていません。
 
 機能:
 - t.me/... の URL またはユーザー名（@ の有無を問わず）でチャンネルを追加

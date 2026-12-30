@@ -56,7 +56,7 @@ object EnglishStrings : AppStrings {
 
     override val version = "Version"
 
-    override val appName = "Spyglass Prettified"
+    override val appName = "Peekly"
 
     override val copy = "Copy"
 

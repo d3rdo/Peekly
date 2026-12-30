@@ -365,7 +365,7 @@ fun MessageCard(
             Context.CLIPBOARD_SERVICE
         ) as android.content.ClipboardManager
         clipboard.setPrimaryClip(
-            ClipData.newPlainText("Spyglass Prettified", text)
+            ClipData.newPlainText("Peekly", text)
         )
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         AppNoticeManager.show(strings.postCopied)

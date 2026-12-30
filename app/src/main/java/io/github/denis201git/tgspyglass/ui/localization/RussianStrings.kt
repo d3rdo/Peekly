@@ -56,7 +56,7 @@ object RussianStrings : AppStrings {
 
     override val version = "Версия"
 
-    override val appName = "Spyglass Prettified"
+    override val appName = "Peekly"
 
     override val copy = "Копировать"
 

@@ -1,6 +1,6 @@
-Spyglass Prettified is an unofficial, free and open-source Android fork of TG Spyglass for browsing public Telegram channels. It reads public t.me/s/<channel> previews and stores messages locally. No Telegram account or API key is required.
+Peekly is an unofficial, free and open-source Android fork of TG Spyglass for browsing public Telegram channels. It reads public t.me/s/<channel> previews and stores messages locally. No Telegram account or API key is required.
 
-Spyglass Prettified is not affiliated with or endorsed by Telegram or the original TG Spyglass author.
+Peekly is not affiliated with or endorsed by Telegram or the original TG Spyglass author.
 
 Features:
 - Add channels by t.me/... URL or username, with or without @
