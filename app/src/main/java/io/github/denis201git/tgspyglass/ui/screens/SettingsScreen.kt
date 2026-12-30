@@ -147,22 +147,6 @@ fun SettingsScreen(
     val systemDark = isSystemInDarkTheme()
     val context = LocalContext.current
 
-    val dynamicPrimary = remember(currentTheme, systemDark) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            !isSolarizedTheme(currentTheme) &&
-            !isGruvboxTheme(currentTheme)
-        ) {
-            val dark = isDarkAppTheme(currentTheme, systemDark)
-            if (dark) {
-                dynamicDarkColorScheme(context).primary
-            } else {
-                dynamicLightColorScheme(context).primary
-            }
-        } else {
-            null
-        }
-    }
-
     val selectedCustomFont = customFonts.firstOrNull {
         it.id == selectedCustomFontId
     }
@@ -476,6 +460,23 @@ fun SettingsScreen(
     }
 
     if (showAccentDialog) {
+        // Only needed for the accent preview swatches; compute it when the
+        // sheet opens instead of on every entry to Settings.
+        val dynamicPrimary = remember(currentTheme, systemDark) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                !isSolarizedTheme(currentTheme) &&
+                !isGruvboxTheme(currentTheme)
+            ) {
+                val dark = isDarkAppTheme(currentTheme, systemDark)
+                if (dark) {
+                    dynamicDarkColorScheme(context).primary
+                } else {
+                    dynamicLightColorScheme(context).primary
+                }
+            } else {
+                null
+            }
+        }
         AppSettingsBottomSheet(
             title = strings.chooseAccentColor,
             onDismiss = { showAccentDialog = false }

@@ -1,6 +1,9 @@
 package io.github.denis201git.tgspyglass.navigation
 
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,6 +25,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -33,6 +37,75 @@ import io.github.denis201git.tgspyglass.ui.components.AppNoticeHost
 import io.github.denis201git.tgspyglass.ui.screens.ChannelScreen
 import io.github.denis201git.tgspyglass.ui.screens.ChannelsScreen
 import io.github.denis201git.tgspyglass.ui.screens.SettingsScreen
+
+
+private const val ScreenTransitionDurationMs = 300
+private const val ScreenTransitionSlideFraction = 0.25f
+
+// Forward navigation keeps the outgoing screen visible while the incoming
+// screen slides/fades in, instead of fading the outgoing screen out first
+// (which used to reveal the empty window background and made the transition
+// feel abrupt). Both screens move a quarter of the width in sync with a
+// gentle cross-fade.
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.screenEnterForward(): EnterTransition =
+    slideIntoContainer(
+        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        ),
+        initialOffset = { (it * ScreenTransitionSlideFraction).toInt() }
+    ) + fadeIn(
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        )
+    )
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.screenExitForward(): ExitTransition =
+    slideOutOfContainer(
+        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        ),
+        targetOffset = { (it * ScreenTransitionSlideFraction).toInt() }
+    ) + fadeOut(
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        )
+    )
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.screenEnterBack(): EnterTransition =
+    slideIntoContainer(
+        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        ),
+        initialOffset = { (it * ScreenTransitionSlideFraction).toInt() }
+    ) + fadeIn(
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        )
+    )
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.screenExitBack(): ExitTransition =
+    slideOutOfContainer(
+        towards = AnimatedContentTransitionScope.SlideDirection.Right,
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        ),
+        targetOffset = { (it * ScreenTransitionSlideFraction).toInt() }
+    ) + fadeOut(
+        animationSpec = tween(
+            durationMillis = ScreenTransitionDurationMs,
+            easing = FastOutSlowInEasing
+        )
+    )
 
 @Composable
 private fun AppRootBackground(modifier: Modifier = Modifier) {
@@ -64,13 +137,17 @@ fun AppNavGraph() {
                     route = "channels",
                     enterTransition = {
                         fadeIn(
-                            animationSpec = tween(300)
+                            animationSpec = tween(ScreenTransitionDurationMs)
                         )
                     },
                     exitTransition = {
-                        fadeOut(
-                            animationSpec = tween(300)
-                        )
+                        screenExitForward()
+                    },
+                    popEnterTransition = {
+                        screenEnterBack()
+                    },
+                    popExitTransition = {
+                        screenExitBack()
                     }
                 ) {
                     ChannelsScreen(
@@ -93,28 +170,16 @@ fun AppNavGraph() {
                         }
                     ),
                     enterTransition = {
-                        slideIntoContainer(
-                            AnimatedContentTransitionScope.SlideDirection.Left,
-                            animationSpec = tween(300)
-                        )
+                        screenEnterForward()
                     },
                     exitTransition = {
-                        slideOutOfContainer(
-                            AnimatedContentTransitionScope.SlideDirection.Left,
-                            animationSpec = tween(300)
-                        )
+                        screenExitForward()
                     },
                     popEnterTransition = {
-                        slideIntoContainer(
-                            AnimatedContentTransitionScope.SlideDirection.Right,
-                            animationSpec = tween(300)
-                        )
+                        screenEnterBack()
                     },
                     popExitTransition = {
-                        slideOutOfContainer(
-                            AnimatedContentTransitionScope.SlideDirection.Right,
-                            animationSpec = tween(300)
-                        )
+                        screenExitBack()
                     }
                 ) { backStackEntry ->
                     val channelId =
@@ -134,28 +199,16 @@ fun AppNavGraph() {
             composable(
                 route = "settings",
                 enterTransition = {
-                    slideIntoContainer(
-                        AnimatedContentTransitionScope.SlideDirection.Left,
-                        animationSpec = tween(300)
-                    )
+                    screenEnterForward()
                 },
                 exitTransition = {
-                    slideOutOfContainer(
-                        AnimatedContentTransitionScope.SlideDirection.Left,
-                        animationSpec = tween(300)
-                    )
+                    screenExitForward()
                 },
                 popEnterTransition = {
-                    slideIntoContainer(
-                        AnimatedContentTransitionScope.SlideDirection.Right,
-                        animationSpec = tween(300)
-                    )
+                    screenEnterBack()
                 },
                 popExitTransition = {
-                    slideOutOfContainer(
-                        AnimatedContentTransitionScope.SlideDirection.Right,
-                        animationSpec = tween(300)
-                    )
+                    screenExitBack()
                 }
             ) {
                 SettingsScreen(
