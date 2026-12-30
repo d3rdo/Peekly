@@ -1,6 +1,8 @@
 package io.github.denis201git.tgspyglass.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,6 +54,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -91,6 +94,7 @@ fun ChannelsScreen(
     var lastMainTabKey by rememberSaveable { mutableStateOf<String?>(null) }
     var showCreateFolderDialog by rememberSaveable { mutableStateOf(false) }
     var showAddChannelDialog by rememberSaveable { mutableStateOf(false) }
+    var hasPlayedReveal by rememberSaveable { mutableStateOf(false) }
 
     val appearanceViewModel: ThemeViewModel = viewModel()
     val channelCardBackground by appearanceViewModel.channelCardBackground.collectAsState()
@@ -140,14 +144,40 @@ fun ChannelsScreen(
         }
     }
 
-    val allChannels by remember {
+    val allChannelsState by remember {
         ChannelRepository.observeChannels()
-    }.collectAsState(initial = emptyList())
+    }.collectAsState(initial = null)
+    val channelsLoaded = allChannelsState != null
+    val allChannels = allChannelsState.orEmpty()
     val existingChannelIds = remember(allChannels) {
         allChannels.map { it.telegramId }.toSet()
     }
-    val channels = remember(allChannels, activeFolderId) {
-        filterChannelsByFolder(allChannels, activeFolderId)
+    val contentReady = foldersLoaded && channelsLoaded
+    val channels = remember(allChannels, activeFolderId, contentReady) {
+        if (contentReady) {
+            filterChannelsByFolder(allChannels, activeFolderId)
+        } else {
+            emptyList()
+        }
+    }
+
+    // First-launch reveal: wait for both Room flows, then fade/slide the tabs
+    // and the channel list in together. The flag is saveable so returning from
+    // Settings or a channel (or rotating) does not replay the animation.
+    val reveal = remember {
+        Animatable(if (hasPlayedReveal) 1f else 0f)
+    }
+    LaunchedEffect(contentReady) {
+        if (contentReady && !hasPlayedReveal) {
+            hasPlayedReveal = true
+            reveal.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(
+                    durationMillis = 260,
+                    easing = FastOutSlowInEasing
+                )
+            )
+        }
     }
 
     val scope = rememberCoroutineScope()
@@ -238,18 +268,25 @@ fun ChannelsScreen(
                         }
                     )
 
-                    if (foldersLoaded) {
-                        FolderTabs(
-                            tabOrder = tabOrder,
-                            folders = folders,
-                            selectedFolderId = activeFolderId,
-                            strings = strings,
-                            onSelectFolder = {
-                                selectedFolderId = it
-                                selectionInitialized = true
-                            },
-                            onCreateFolder = { showCreateFolderDialog = true }
-                        )
+                    if (contentReady) {
+                        Box(
+                            modifier = Modifier.graphicsLayer {
+                                alpha = reveal.value
+                                translationY = (1f - reveal.value) * 6.dp.toPx()
+                            }
+                        ) {
+                            FolderTabs(
+                                tabOrder = tabOrder,
+                                folders = folders,
+                                selectedFolderId = activeFolderId,
+                                strings = strings,
+                                onSelectFolder = {
+                                    selectedFolderId = it
+                                    selectionInitialized = true
+                                },
+                                onCreateFolder = { showCreateFolderDialog = true }
+                            )
+                        }
                     } else {
                         Spacer(
                             modifier = Modifier
@@ -310,12 +347,18 @@ fun ChannelsScreen(
                     .padding(innerPadding)
             ) {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = reveal.value
+                            translationY = (1f - reveal.value) * 14.dp.toPx()
+                        },
                     contentPadding = PaddingValues(bottom = 168.dp)
                 ) {
-                    if (!foldersLoaded) {
-                        // Wait for Room so the configured main tab is chosen
-                        // before the list is first drawn (no "All" flash).
+                    if (!contentReady) {
+                        // Wait for Room (folders + channels) so the configured
+                        // main tab and first cards are revealed together
+                        // instead of flashing "All" or an empty list.
                     } else if (channels.isEmpty() && activeFolderId != null) {
                         item(key = "empty-folder") {
                             Box(
