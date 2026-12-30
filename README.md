@@ -87,6 +87,8 @@ Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`. Как �
 - [PUBLICATION.md](docs/PUBLICATION.md) — как публиковать и обновлять форк.
 - [RELEASE_NOTES_1.3.0.md](docs/RELEASE_NOTES_1.3.0.md) — что вошло в релиз.
 - [CREDITS.md](CREDITS.md) — сторонние компоненты и лицензии.
+- [PROMPT_PERFORMANCE_CHAT.md](docs/PROMPT_PERFORMANCE_CHAT.md) — промпт для чата по производительности/ревью.
+- [PROMPT_PUBLICATION_CHAT.md](docs/PROMPT_PUBLICATION_CHAT.md) — промпт для чата по публикации.
 
 ## Лицензия
 GPL-3.0-only. См. [LICENSE](LICENSE) и [CREDITS.md](CREDITS.md).
