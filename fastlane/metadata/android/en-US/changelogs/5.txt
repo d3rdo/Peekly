@@ -1,0 +1,8 @@
+Spyglass Prettified 1.3.0:
+- Custom channel order (drag-and-drop), movable All tab, folders contents in settings
+- Compact channel cards (default), channel avatar toggle, reduced spacing
+- Gruvbox Light/Dark themes, Gray/White accents, font size setting
+- Smooth synced theme transitions, no white flash in AMOLED
+- Full-screen zoomable photo viewer (pinch, double tap, swipe)
+- True black AMOLED add-channel dialog with smooth appearance
+- Updated localization, security hardening and performance improvements
