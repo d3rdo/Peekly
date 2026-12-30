@@ -27,7 +27,7 @@ Peekly — неофициальный форк [TG Spyglass](https://github.com/
 
 ## Иконки и графика
 - Векторные иконки интерфейса основаны на Material Design Icons — **Apache License 2.0**.
-- Иконка приложения Peekly (белый призрак за круглым стеклом) — оригинальная векторная adaptive-иконка этого форка; splash-цвета — из палитры форка.
+- Иконка приложения Peekly (белый призрак выглядывает из-за лупы) — оригинальная векторная adaptive-иконка этого форка; splash-цвета — из палитры форка.
 
 ## Инструменты сборки
 - Android Gradle Plugin, Gradle, Kotlin Compose Compiler, KSP — **Apache License 2.0**.
