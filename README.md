@@ -71,7 +71,13 @@ TGSPYGLASS_KEY_PASSWORD=... \
 JAVA_HOME=/path/to/jdk ANDROID_HOME=/path/to/android-sdk \
 ./gradlew :app:assembleRelease --no-daemon --console=plain
 ```
-Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`. Как создать keystore — см. [docs/PUBLICATION.md](docs/PUBLICATION.md).
+Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`.
+
+Свой keystore для подписи создаётся один раз через `keytool` (RSA 2048+, храните файл и пароли вне репозитория):
+```bash
+keytool -genkeypair -v -keystore ~/keys/peekly-release.keystore \
+  -alias peekly -keyalg RSA -keysize 4096 -validity 10000
+```
 
 ### Пересборка Go AAR (только если менялся `go-tdlib/`)
 Нужны Go (версия из `go-tdlib/go.mod`), Android SDK/NDK и `gomobile` (скрипт сам соберёт закреплённую версию):
@@ -80,15 +86,8 @@ Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`. Как �
 ```
 
 ## Документация
-- [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) — текущее состояние, архитектура, тесты.
-- [ANIMATIONS.md](docs/ANIMATIONS.md) — все анимации: где крутить, что ломалось.
-- [ROADMAP.md](docs/ROADMAP.md) — приоритеты и backlog.
-- [CODE_REVIEW.md](docs/CODE_REVIEW.md) — ревью производительности/безопасности.
-- [PUBLICATION.md](docs/PUBLICATION.md) — как публиковать и обновлять форк.
-- [RELEASE_NOTES_1.3.0.md](docs/RELEASE_NOTES_1.3.0.md) — что вошло в релиз.
+- [CHANGELOG.md](CHANGELOG.md) — история изменений и релизов.
 - [CREDITS.md](CREDITS.md) — сторонние компоненты и лицензии.
-- [PROMPT_PERFORMANCE_CHAT.md](docs/PROMPT_PERFORMANCE_CHAT.md) — промпт для чата по производительности/ревью.
-- [PROMPT_PUBLICATION_CHAT.md](docs/PROMPT_PUBLICATION_CHAT.md) — промпт для чата по публикации.
 
 ## Лицензия
 GPL-3.0-only. См. [LICENSE](LICENSE) и [CREDITS.md](CREDITS.md).
