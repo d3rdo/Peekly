@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -675,7 +676,7 @@ fun MessageCard(
             ) {
                 buildList {
                     if (message.views.isNotBlank()) {
-                        add("👁 ${message.views}")
+                        add(message.views)
                     }
                     add(
                         formatMessageDate(
@@ -692,6 +693,15 @@ fun MessageCard(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                if (message.views.isNotBlank()) {
+                    Icon(
+                        imageVector = AppIcons.Visibility(),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(13.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
+                }
                 Text(
                     text = metadata,
                     style = MaterialTheme.typography.labelSmall,
