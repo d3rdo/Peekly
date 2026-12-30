@@ -35,4 +35,5 @@ object AppIcons {
     @Composable fun DragHandle(): ImageVector = ImageVector.vectorResource(R.drawable.ic_drag_handle)
     @Composable fun Reorder(): ImageVector = ImageVector.vectorResource(R.drawable.ic_reorder)
     @Composable fun FontSize(): ImageVector = ImageVector.vectorResource(R.drawable.ic_format_size)
+    @Composable fun Visibility(): ImageVector = ImageVector.vectorResource(R.drawable.ic_visibility)
 }
