@@ -15,15 +15,18 @@
     <path
         android:fillColor="#FF688FE8"
         android:pathData="M48.3,72 A2.8,2.8 0 1,0 42.7,72 A2.8,2.8 0 1,0 48.3,72 Z" />
-    <!-- Magnifying glass handle -->
+    <!-- Magnifying glass handle (radial, perpendicular to the rim) -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="8"
-        android:strokeLineCap="round"
-        android:pathData="M66.5,54 L76.8,72.8" />
+        android:strokeLineCap="butt"
+        android:pathData="M73.06,60.06 L80.48,67.48" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M84.48,67.48 A4,4 0 1,0 76.48,67.48 A4,4 0 1,0 84.48,67.48 Z" />
     <!-- Magnifying glass round lens -->
-    <path android:pathData="M75,42 A21,21 0 1,0 33,42 A21,21 0 1,0 75,42 Z">
+    <path android:pathData="M80.5,44.5 A23,23 0 1,0 34.5,44.5 A23,23 0 1,0 80.5,44.5 Z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:startX="0"
@@ -41,11 +44,11 @@
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="3.2"
         android:strokeLineJoin="round"
-        android:pathData="M73.4,42 A19.4,19.4 0 1,0 34.6,42 A19.4,19.4 0 1,0 73.4,42 Z" />
+        android:pathData="M78.9,44.5 A21.4,21.4 0 1,0 36.1,44.5 A21.4,21.4 0 1,0 78.9,44.5 Z" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="#AAFFFFFF"
         android:strokeWidth="2.6"
         android:strokeLineCap="round"
-        android:pathData="M40.37,37.04 A14.5,14.5 0 0,1 50.25,27.99" />
+        android:pathData="M42.18,38.93 A16.3,16.3 0 0,1 53.28,28.76" />
 </vector>
