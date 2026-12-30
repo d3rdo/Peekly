@@ -73,6 +73,12 @@ JAVA_HOME=/path/to/jdk ANDROID_HOME=/path/to/android-sdk \
 ```
 Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`.
 
+Свой keystore для подписи создаётся один раз через `keytool` (RSA 2048+, храните файл и пароли вне репозитория):
+```bash
+keytool -genkeypair -v -keystore ~/keys/peekly-release.keystore \
+  -alias peekly -keyalg RSA -keysize 4096 -validity 10000
+```
+
 ### Пересборка Go AAR (только если менялся `go-tdlib/`)
 Нужны Go (версия из `go-tdlib/go.mod`), Android SDK/NDK и `gomobile` (скрипт сам соберёт закреплённую версию):
 ```bash
@@ -80,6 +86,7 @@ Release APK: `app/build/outputs/apk/release/app-arm64-v8a-release.apk`.
 ```
 
 ## Документация
+- [CHANGELOG.md](CHANGELOG.md) — история изменений и релизов.
 - [CREDITS.md](CREDITS.md) — сторонние компоненты и лицензии.
 
 ## Лицензия

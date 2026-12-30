@@ -29,3 +29,4 @@ app/libs/mobile-sources.jar
 
 # NOTE: app/libs/mobile.aar is committed intentionally so the project
 # builds without Go/NDK; rebuild it with ./build-aar.sh if Go code changes.
+
