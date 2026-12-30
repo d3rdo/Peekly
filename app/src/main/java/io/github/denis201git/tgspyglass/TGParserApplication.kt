@@ -4,8 +4,14 @@ import android.app.Application
 import androidx.room.Room
 import io.github.denis201git.tgspyglass.data.database.AppDatabase
 import io.github.denis201git.tgspyglass.data.database.AppDatabaseProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class TGParserApplication : Application() {
+
+    private val warmUpScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val database: AppDatabase by lazy {
         Room.databaseBuilder(
@@ -29,6 +35,14 @@ class TGParserApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        AppDatabaseProvider.initialize(database)
+        val db = database
+        AppDatabaseProvider.initialize(db)
+
+        // Open SQLite and validate the schema off the main thread while the
+        // activity is starting, so the first ChannelsScreen flows do not pay
+        // the full database-open cost.
+        warmUpScope.launch {
+            runCatching { db.openHelper.writableDatabase }
+        }
     }
 }
