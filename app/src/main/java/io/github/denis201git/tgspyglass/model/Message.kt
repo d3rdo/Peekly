@@ -1,7 +1,10 @@
 package io.github.denis201git.tgspyglass.model
 
+import androidx.compose.runtime.Immutable
+
 import kotlinx.serialization.Serializable
 
+@Immutable
 data class Message(
 
     val id: Long = 0L,
@@ -42,6 +45,7 @@ data class Message(
 
 )
 
+@Immutable
 @Serializable
 data class TextLink(
 
@@ -53,6 +57,7 @@ data class TextLink(
 
 )
 
+@Immutable
 @Serializable
 data class TextStyle(
 
@@ -64,6 +69,7 @@ data class TextStyle(
 
 )
 
+@Immutable
 @Serializable
 data class MessageReply(
 
@@ -79,6 +85,7 @@ data class MessageReply(
 
 )
 
+@Immutable
 @Serializable
 data class MessageForward(
 
@@ -92,6 +99,7 @@ data class MessageForward(
 
 )
 
+@Immutable
 data class Media(
 
     val type: String,

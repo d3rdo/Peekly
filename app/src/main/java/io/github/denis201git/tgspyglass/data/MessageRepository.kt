@@ -134,7 +134,7 @@ object MessageRepository {
     }
 
     private val versionCountsCache =
-        mutableMapOf<Pair<String, Int>, Int>()
+        java.util.concurrent.ConcurrentHashMap<Pair<String, Int>, Int>()
 
     suspend fun deleteMessages(
         channelTelegramId: String
@@ -195,12 +195,18 @@ object MessageRepository {
             .map { it.messageId }
             .toSet()
 
+        // Fetch the latest stored version (with media) for the whole parsed
+        // range in one transaction instead of querying per message (N+1).
+        val currentMessages = messageDao.getLatestMessagesWithMediaInRange(
+            channelTelegramId = channelTelegramId,
+            minMessageId = parserMessages.minOf { it.messageId },
+            maxMessageId = parserMessages.maxOf { it.messageId }
+        )
+        val currentByMessageId = currentMessages.associateBy { it.message.messageId }
+
         for (parser in parserMessages) {
 
-            val currentWithMedia = messageDao.getLatestMessage(
-                channelTelegramId = channelTelegramId,
-                messageId = parser.messageId
-            )
+            val currentWithMedia = currentByMessageId[parser.messageId]
 
             if (currentWithMedia == null) {
 
@@ -255,13 +261,8 @@ object MessageRepository {
             }
         }
 
-        val currentMessages = messageDao.getLatestMessagesInRange(
-            channelTelegramId = channelTelegramId,
-            minMessageId = parserMessages.minOf { it.messageId },
-            maxMessageId = parserMessages.maxOf { it.messageId }
-        )
-
-        currentMessages.forEach { message ->
+        currentMessages.forEach { messageWithMedia ->
+            val message = messageWithMedia.message
 
             if (
                 !message.isDeleted &&

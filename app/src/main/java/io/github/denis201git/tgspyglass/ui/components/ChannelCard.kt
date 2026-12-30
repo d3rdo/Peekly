@@ -104,25 +104,29 @@ fun ChannelCard(
         MaterialTheme.typography.titleMedium.fontSize.value / 16f * 5f
     ).coerceAtLeast(0f).dp
 
-    val titleText = buildAnnotatedString {
-        withStyle(
-            SpanStyle(
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        ) {
-            append(title)
-        }
-        if (username.isNotBlank()) {
+    val titleColor = MaterialTheme.colorScheme.onSurface
+    val usernameColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val titleText = remember(title, username, titleColor, usernameColor) {
+        buildAnnotatedString {
             withStyle(
                 SpanStyle(
-                    fontWeight = FontWeight.Normal,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    fontWeight = FontWeight.Bold,
+                    color = titleColor
                 )
             ) {
-                append(" (")
-                append(username)
-                append(")")
+                append(title)
+            }
+            if (username.isNotBlank()) {
+                withStyle(
+                    SpanStyle(
+                        fontWeight = FontWeight.Normal,
+                        color = usernameColor
+                    )
+                ) {
+                    append(" (")
+                    append(username)
+                    append(")")
+                }
             }
         }
     }

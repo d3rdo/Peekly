@@ -462,26 +462,22 @@ fun MessageCard(
 
     }
 
-    val highlightAnimationSpec = tween<androidx.compose.ui.graphics.Color>(durationMillis = 180)
+    val highlightAnimationSpec = remember {
+        tween<androidx.compose.ui.graphics.Color>(durationMillis = 180)
+    }
 
-    val classicBackground by animateColorAsState(
-        targetValue = if (isHighlighted) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
+    // A single animated color covers both message styles: previously two
+    // animateColorAsState animations ran for every card even though only one
+    // container color is ever used.
+    val containerColor by animateColorAsState(
+        targetValue = when {
+            isHighlighted -> MaterialTheme.colorScheme.primaryContainer
+            messageStyle == MessageStyle.CLASSIC ->
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            else -> Color.Transparent
         },
         animationSpec = highlightAnimationSpec,
-        label = "messageHighlightClassic"
-    )
-
-    val borderlessHighlight by animateColorAsState(
-        targetValue = if (isHighlighted) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            Color.Transparent
-        },
-        animationSpec = highlightAnimationSpec,
-        label = "messageHighlightBorderless"
+        label = "messageHighlight"
     )
 
     val containerModifier = when (messageStyle) {
@@ -493,7 +489,7 @@ fun MessageCard(
                 vertical = 2.dp
             )
             .clip(MaterialTheme.shapes.medium)
-            .background(classicBackground)
+            .background(containerColor)
             .combinedClickable(
                 interactionSource = messageInteraction,
                 indication = null,
@@ -512,7 +508,7 @@ fun MessageCard(
                 vertical = 5.dp
             )
             .clip(MaterialTheme.shapes.medium)
-            .background(borderlessHighlight)
+            .background(containerColor)
             .combinedClickable(
                 interactionSource = messageInteraction,
                 indication = null,

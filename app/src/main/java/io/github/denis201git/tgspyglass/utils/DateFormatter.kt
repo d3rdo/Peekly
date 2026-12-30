@@ -9,6 +9,13 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
+private val formatterCache = java.util.concurrent.ConcurrentHashMap<Pair<String, Locale>, DateTimeFormatter>()
+
+private fun cachedFormatter(pattern: String, locale: Locale): DateTimeFormatter =
+    formatterCache.getOrPut(pattern to locale) {
+        DateTimeFormatter.ofPattern(pattern, locale)
+    }
+
 private fun parseDate(date: String): ZonedDateTime? {
     if (date.isBlank()) return null
     return try {
@@ -49,7 +56,7 @@ private fun formatShortDateInternal(
         sameYear = dateTime.year == currentYear,
         locale = formattingLocale
     )
-    return DateTimeFormatter.ofPattern(pattern, formattingLocale).format(dateTime)
+    return cachedFormatter(pattern, formattingLocale).format(dateTime)
 }
 
 private fun formatTimeInternal(
@@ -98,10 +105,7 @@ fun formatNumericDate(
     locale: Locale = Locale.ENGLISH
 ): String {
     val dateTime = parseDate(date) ?: return date
-    return DateTimeFormatter.ofPattern(
-        numericDatePattern(locale),
-        locale
-    ).format(dateTime)
+    return cachedFormatter(numericDatePattern(locale), locale).format(dateTime)
 }
 
 /**

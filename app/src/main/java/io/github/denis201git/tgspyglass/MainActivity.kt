@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.denis201git.tgspyglass.data.CustomFontManager
-import io.github.denis201git.tgspyglass.data.preferences.ThemePreferences
+import io.github.denis201git.tgspyglass.data.preferences.ThemeCache
 import io.github.denis201git.tgspyglass.navigation.AppNavGraph
 import io.github.denis201git.tgspyglass.ui.localization.AppLanguage
 import io.github.denis201git.tgspyglass.ui.localization.LocalStrings
@@ -22,17 +22,13 @@ import io.github.denis201git.tgspyglass.ui.theme.AppTheme
 import io.github.denis201git.tgspyglass.ui.theme.TGParserTheme
 import io.github.denis201git.tgspyglass.viewmodel.LanguageViewModel
 import io.github.denis201git.tgspyglass.viewmodel.ThemeViewModel
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 
 class MainActivity : ComponentActivity() {
 
     private fun applyInitialTheme() {
-        val theme = try {
-            runBlocking { ThemePreferences(applicationContext).theme.first() }
-        } catch (e: Exception) {
-            AppTheme.SYSTEM
-        }
+        // Read the tiny synchronous cache instead of blocking the main thread
+        // on DataStore. DataStore is still the source of truth in Compose.
+        val theme = ThemeCache.readTheme(applicationContext)
 
         setTheme(
             when (theme) {

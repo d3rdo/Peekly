@@ -20,8 +20,8 @@ import io.github.denis201git.tgspyglass.data.database.entity.MessageEntity
         MessageEntity::class,
         MediaEntity::class
     ],
-    version = 10,
-    exportSchema = false
+    version = 11,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -131,6 +131,27 @@ abstract class AppDatabase : RoomDatabase() {
                 )
                 db.execSQL(
                     "ALTER TABLE channels ADD COLUMN folderId INTEGER"
+                )
+
+            }
+
+        }
+
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+
+            override fun migrate(db: SupportSQLiteDatabase) {
+
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_channels_folderId_sortOrder_name_telegramId` " +
+                        "ON `channels` (`folderId`, `sortOrder`, `name`, `telegramId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_channels_sortOrder_name_telegramId` " +
+                        "ON `channels` (`sortOrder`, `name`, `telegramId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_folders_sortOrder_id` " +
+                        "ON `folders` (`sortOrder`, `id`)"
                 )
 
             }
