@@ -23,6 +23,6 @@
 - Room v11 с экспортом схем в `app/schemas`: v9 → v10 (`channels.sortOrder`), v10 → v11 (индексы).
 - Улучшена производительность: кэширование схемы/типографики/дат, один Room-flow каналов, оптимизация `linkify`, baseline profile.
 - Безопасность: проверка схем внешних ссылок и медиа-URL, `usesCleartextTraffic=false`, ограничения парсера шрифтов.
-- Приложение переименовано в **Peekly** (package/applicationId не менялись).
+- Приложение переименовано в **Peekly**; package/applicationId: `haruki.peekly` (debug `haruki.peekly.fork`).
 - Kotlin unit-тесты и Go-тесты проходят.
 - В репозиторий включён `app/libs/mobile.aar` для сборки без Go/NDK.

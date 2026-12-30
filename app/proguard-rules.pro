@@ -1,5 +1,5 @@
-# Keep rules for TGParser
--keep class io.github.denis201git.tgspyglass.model.** { *; }
+# Keep rules for Peekly
+-keep class haruki.peekly.model.** { *; }
 -keepattributes Signature, InnerClasses, EnclosingMethod
 
 # Room
