@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.denis201git.tgspyglass.baselineprofile"
+    namespace = "haruki.peekly.baselineprofile"
     compileSdk = 36
 
     defaultConfig {
@@ -28,7 +28,7 @@ androidComponents {
     onVariants { v ->
         v.instrumentationRunnerArguments.put(
             "targetAppId",
-            "io.github.denis201git.tgspyglass.fork"
+            "haruki.peekly.fork"
         )
     }
 }

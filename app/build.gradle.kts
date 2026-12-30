@@ -11,10 +11,10 @@ plugins {
 
 val isFdroidBuild = project.hasProperty("fdroid")
 
-val releaseStoreFile = System.getenv("TGSPYGLASS_KEYSTORE_FILE")
-val releaseStorePassword = System.getenv("TGSPYGLASS_KEYSTORE_PASSWORD")
-val releaseKeyAlias = System.getenv("TGSPYGLASS_KEY_ALIAS")
-val releaseKeyPassword = System.getenv("TGSPYGLASS_KEY_PASSWORD")
+val releaseStoreFile = System.getenv("peekly_keystore_file")
+val releaseStorePassword = System.getenv("peekly_keystore_password")
+val releaseKeyAlias = System.getenv("peekly_key_alias")
+val releaseKeyPassword = System.getenv("peekly_key_password")
 val hasReleaseSigning = listOf(
     releaseStoreFile,
     releaseStorePassword,
@@ -23,7 +23,7 @@ val hasReleaseSigning = listOf(
 ).all { !it.isNullOrBlank() }
 
 android {
-    namespace = "io.github.denis201git.tgspyglass"
+    namespace = "haruki.peekly"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.denis201git.tgspyglass"
+        applicationId = "haruki.peekly"
         minSdk = 26
         targetSdk = 36
         versionCode = 5
@@ -58,7 +58,6 @@ android {
             isShrinkResources = false
         }
         release {
-            applicationIdSuffix = ".fork"
             isMinifyEnabled = true
             isShrinkResources = true
             if (!isFdroidBuild && hasReleaseSigning) {
@@ -93,7 +92,7 @@ android {
 
 if (!isFdroidBuild && gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }) {
     check(hasReleaseSigning) {
-        "Release signing is not configured. Set TGSPYGLASS_KEYSTORE_FILE, TGSPYGLASS_KEYSTORE_PASSWORD, TGSPYGLASS_KEY_ALIAS and TGSPYGLASS_KEY_PASSWORD."
+        "Release signing is not configured. Set peekly_keystore_file, peekly_keystore_password, peekly_key_alias and peekly_key_password."
     }
     check(File(releaseStoreFile!!).isFile) {
         "Release keystore not found: $releaseStoreFile"

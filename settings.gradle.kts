@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TGParser"
+rootProject.name = "Peekly"
 include(":app")
 include(":baselineprofile")
