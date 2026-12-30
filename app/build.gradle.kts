@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.baselineprofile)
 
     kotlin("plugin.serialization") version "2.3.10"
 }
@@ -99,6 +100,15 @@ if (!isFdroidBuild && gradle.startParameter.taskNames.any { it.contains("Release
     }
 }
 
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("reports/composeCompiler")
+    metricsDestination = layout.buildDirectory.dir("reports/composeCompiler")
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
@@ -106,6 +116,8 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     implementation(libs.coil.compose)
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
     ksp(libs.androidx.room.compiler)
     implementation(files("libs/mobile.aar"))
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")

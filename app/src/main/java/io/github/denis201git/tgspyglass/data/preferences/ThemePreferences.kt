@@ -24,6 +24,27 @@ private val Context.dataStore by preferencesDataStore(
     name = "settings"
 )
 
+data class ThemeSettings(
+    val theme: AppTheme = AppTheme.SYSTEM,
+    val accent: AccentPalette = AccentPalette.SYSTEM,
+    val font: AppFont = AppFont.SYSTEM,
+    val customFonts: List<CustomFontEntry> = emptyList(),
+    val selectedCustomFontId: String = "",
+    val textContrast: TextContrast = TextContrast.NORMAL,
+    val channelCardBackground: Boolean = true,
+    val channelDividers: Boolean = true,
+    val messageDividers: Boolean = true,
+    val dividerOpacity: Int = 55,
+    val dividerWidth: Int = 90,
+    val dividerShape: DividerShape = DividerShape.STRAIGHT,
+    val textAlignment: TextAlignmentOption = TextAlignmentOption.LEFT,
+    val timeFormat: TimeFormat = TimeFormat.HOUR_24,
+    val compactChannelCards: Boolean = DEFAULT_COMPACT_CHANNEL_CARDS,
+    val showChannelAvatars: Boolean = DEFAULT_SHOW_CHANNEL_AVATARS,
+    val fontScalePercent: Int = DEFAULT_FONT_SCALE_PERCENT,
+    val allFolderOrder: Int = DEFAULT_ALL_FOLDER_ORDER
+)
+
 class ThemePreferences(
     private val context: Context
 ) {
@@ -50,105 +71,63 @@ class ThemePreferences(
     private val allFolderOrderKey = intPreferencesKey(KEY_ALL_FOLDER_ORDER)
     private val compactDefaultAppliedKey = booleanPreferencesKey("compact_channel_cards_default_v2")
 
-    val theme: Flow<AppTheme> = context.dataStore.data.map { preferences ->
-        AppTheme.entries.firstOrNull {
-            it.name == preferences[themeKey]
-        } ?: AppTheme.SYSTEM
-    }
-
-    val accent: Flow<AccentPalette> = context.dataStore.data.map { preferences ->
-        AccentPalette.entries.firstOrNull {
-            it.name == preferences[accentKey]
-        } ?: AccentPalette.SYSTEM
-    }
-
-    val font: Flow<AppFont> = context.dataStore.data.map { preferences ->
-        AppFont.entries.firstOrNull {
-            it.name == preferences[fontKey]
-        } ?: AppFont.SYSTEM
-    }
-
-    val customFonts: Flow<List<CustomFontEntry>> = context.dataStore.data.map { preferences ->
-        decodeCustomFonts(preferences[customFontsKey])
-    }
-
-    val selectedCustomFontId: Flow<String> = context.dataStore.data.map { preferences ->
-        preferences[selectedCustomFontIdKey].orEmpty()
-    }
-
-    val textContrast: Flow<TextContrast> = context.dataStore.data.map { preferences ->
-        TextContrast.entries.firstOrNull {
-            it.name == preferences[textContrastKey]
-        } ?: TextContrast.NORMAL
-    }
-
-    val channelCardBackground: Flow<Boolean> = context.dataStore.data.map { preferences ->
-        preferences[channelCardBackgroundKey] ?: true
-    }
-
-    val channelDividers: Flow<Boolean> = context.dataStore.data.map { preferences ->
-        preferences[channelDividersKey] ?: true
-    }
-
-    val messageDividers: Flow<Boolean> = context.dataStore.data.map { preferences ->
-        preferences[messageDividersKey] ?: true
-    }
-
-    val dividerOpacity: Flow<Int> = context.dataStore.data.map { preferences ->
-        (preferences[dividerOpacityKey] ?: 55).coerceIn(10, 100)
-    }
-
-    val dividerWidth: Flow<Int> = context.dataStore.data.map { preferences ->
-        (preferences[dividerWidthKey] ?: 90).coerceIn(20, 100)
-    }
-
-    val dividerShape: Flow<DividerShape> = context.dataStore.data.map { preferences ->
-        DividerShape.entries.firstOrNull {
-            it.name == preferences[dividerShapeKey]
-        } ?: DividerShape.STRAIGHT
-    }
-
-    val textAlignment: Flow<TextAlignmentOption> = context.dataStore.data.map { preferences ->
-        TextAlignmentOption.entries.firstOrNull {
-            it.name == preferences[textAlignmentKey]
-        } ?: TextAlignmentOption.LEFT
-    }
-
-    val timeFormat: Flow<TimeFormat> = context.dataStore.data.map { preferences ->
-        TimeFormat.entries.firstOrNull {
-            it.name == preferences[timeFormatKey]
-        } ?: TimeFormat.HOUR_24
-    }
-
-    val compactChannelCards: Flow<Boolean> = context.dataStore.data.map { preferences ->
-        resolveBooleanPreference(
-            preferences[compactChannelCardsKey],
-            DEFAULT_COMPACT_CHANNEL_CARDS
+    /**
+     * Single mapped flow over the DataStore preferences file. Screens and the
+     * ThemeViewModel derive their individual settings from this one stream
+     * instead of each creating a separate DataStore collector.
+     */
+    val settings: Flow<ThemeSettings> = context.dataStore.data.map { preferences ->
+        ThemeSettings(
+            theme = AppTheme.entries.firstOrNull {
+                it.name == preferences[themeKey]
+            } ?: AppTheme.SYSTEM,
+            accent = AccentPalette.entries.firstOrNull {
+                it.name == preferences[accentKey]
+            } ?: AccentPalette.SYSTEM,
+            font = AppFont.entries.firstOrNull {
+                it.name == preferences[fontKey]
+            } ?: AppFont.SYSTEM,
+            customFonts = decodeCustomFonts(preferences[customFontsKey]),
+            selectedCustomFontId = preferences[selectedCustomFontIdKey].orEmpty(),
+            textContrast = TextContrast.entries.firstOrNull {
+                it.name == preferences[textContrastKey]
+            } ?: TextContrast.NORMAL,
+            channelCardBackground = preferences[channelCardBackgroundKey] ?: true,
+            channelDividers = preferences[channelDividersKey] ?: true,
+            messageDividers = preferences[messageDividersKey] ?: true,
+            dividerOpacity = (preferences[dividerOpacityKey] ?: 55).coerceIn(10, 100),
+            dividerWidth = (preferences[dividerWidthKey] ?: 90).coerceIn(20, 100),
+            dividerShape = DividerShape.entries.firstOrNull {
+                it.name == preferences[dividerShapeKey]
+            } ?: DividerShape.STRAIGHT,
+            textAlignment = TextAlignmentOption.entries.firstOrNull {
+                it.name == preferences[textAlignmentKey]
+            } ?: TextAlignmentOption.LEFT,
+            timeFormat = TimeFormat.entries.firstOrNull {
+                it.name == preferences[timeFormatKey]
+            } ?: TimeFormat.HOUR_24,
+            compactChannelCards = resolveBooleanPreference(
+                preferences[compactChannelCardsKey],
+                DEFAULT_COMPACT_CHANNEL_CARDS
+            ),
+            showChannelAvatars = resolveBooleanPreference(
+                preferences[showChannelAvatarsKey],
+                DEFAULT_SHOW_CHANNEL_AVATARS
+            ),
+            fontScalePercent = resolveFontScalePercent(preferences[fontSizeScaleKey]),
+            allFolderOrder = resolveAllFolderOrder(preferences[allFolderOrderKey])
         )
-    }
-
-    val showChannelAvatars: Flow<Boolean> = context.dataStore.data.map { preferences ->
-        resolveBooleanPreference(
-            preferences[showChannelAvatarsKey],
-            DEFAULT_SHOW_CHANNEL_AVATARS
-        )
-    }
-
-    val fontScalePercent: Flow<Int> = context.dataStore.data.map { preferences ->
-        resolveFontScalePercent(preferences[fontSizeScaleKey])
-    }
-
-    val allFolderOrder: Flow<Int> = context.dataStore.data.map { preferences ->
-        resolveAllFolderOrder(preferences[allFolderOrderKey])
     }
 
     suspend fun setTheme(theme: AppTheme) {
+        ThemeCache.writeTheme(context, theme)
         context.dataStore.edit { preferences ->
             preferences[themeKey] = theme.name
         }
     }
 
     suspend fun setAccent(accent: AccentPalette) {
+        ThemeCache.writeAccent(context, accent)
         context.dataStore.edit { preferences ->
             preferences[accentKey] = accent.name
         }
@@ -196,6 +175,7 @@ class ThemePreferences(
     }
 
     suspend fun setTextContrast(contrast: TextContrast) {
+        ThemeCache.writeTextContrast(context, contrast)
         context.dataStore.edit { preferences ->
             preferences[textContrastKey] = contrast.name
         }

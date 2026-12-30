@@ -1,6 +1,7 @@
 package io.github.denis201git.tgspyglass.data
 
 import android.util.Log
+import io.github.denis201git.tgspyglass.model.Channel
 import io.github.denis201git.tgspyglass.utils.currentIsoTimestamp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -14,16 +15,21 @@ object ChannelUpdater {
         val channels = ChannelRepository.getChannels().toList()
 
         for (channel in channels) {
-            updateChannel(channel.telegramId)
+            updateChannelInternal(channel)
         }
     }
 
     suspend fun updateChannel(channelId: String) = withContext(Dispatchers.IO) {
-        val channel = ChannelRepository.getChannels()
-            .firstOrNull { it.telegramId == channelId }
+        val channel = ChannelRepository.getChannel(channelId)
             ?: return@withContext
 
-        val url = "https://t.me/s/${channel.telegramId}"
+        updateChannelInternal(channel)
+    }
+
+    private suspend fun updateChannelInternal(channel: Channel) {
+        val channelId = channel.telegramId
+
+        val url = "https://t.me/s/$channelId"
 
         val latestKnownMessageId = MessageRepository
             .getMaxMessageId(channel.telegramId)
@@ -37,7 +43,7 @@ object ChannelUpdater {
         if (result.error.isNotEmpty()) {
             Log.d("TGParser", "Update failed for $channelId: ${result.error}")
 
-            return@withContext
+            return
         }
 
         MessageRepository.syncMessages(

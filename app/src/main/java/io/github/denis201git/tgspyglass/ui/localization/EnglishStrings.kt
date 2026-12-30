@@ -137,6 +137,7 @@ object EnglishStrings : AppStrings {
     override val adding = "Adding..."
     override val retry = "Retry"
     override val error = "Error"
+    override val imageLoadFailed = "Could not load image"
 
     override val lastUpdated = "Updated"
     override val yesterday = "Yesterday"

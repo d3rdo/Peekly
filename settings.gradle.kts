@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "TGParser"
 include(":app")
+include(":baselineprofile")

@@ -16,11 +16,13 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -54,6 +56,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import coil.size.Size
 import io.github.denis201git.tgspyglass.model.Media
 import io.github.denis201git.tgspyglass.ui.localization.LocalStrings
 import io.github.denis201git.tgspyglass.utils.downloadMedia
@@ -319,6 +323,16 @@ private fun ZoomablePhoto(
     onZoomChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val strings = LocalStrings.current
+    val request = remember(model) {
+        ImageRequest.Builder(context)
+            .data(model)
+            .size(Size.ORIGINAL)
+            .crossfade(false)
+            .build()
+    }
+    var loadFailed by remember(model) { mutableStateOf(false) }
     var scale by remember(model) { mutableFloatStateOf(1f) }
     var offset by remember(model) { mutableStateOf(Offset.Zero) }
     var boxSize by remember(model) { mutableStateOf(IntSize.Zero) }
@@ -379,12 +393,15 @@ private fun ZoomablePhoto(
     }
 
     Box(
-        modifier = modifier.onSizeChanged { boxSize = it }
+        modifier = modifier.onSizeChanged { boxSize = it },
+        contentAlignment = Alignment.Center
     ) {
         AsyncImage(
-            model = model,
+            model = request,
             contentDescription = null,
             contentScale = ContentScale.Fit,
+            onError = { loadFailed = true },
+            onSuccess = { loadFailed = false },
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -489,5 +506,24 @@ private fun ZoomablePhoto(
                     }
                 }
         )
+        if (loadFailed) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(24.dp)
+            ) {
+                Icon(
+                    imageVector = AppIcons.File(),
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.8f),
+                    modifier = Modifier.size(40.dp)
+                )
+                Text(
+                    text = strings.imageLoadFailed,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White,
+                    modifier = Modifier.padding(top = 10.dp)
+                )
+            }
+        }
     }
 }

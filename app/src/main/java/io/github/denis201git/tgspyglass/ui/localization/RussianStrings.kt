@@ -137,6 +137,7 @@ object RussianStrings : AppStrings {
     override val adding = "Добавление..."
     override val retry = "Повторить"
     override val error = "Ошибка"
+    override val imageLoadFailed = "Не удалось загрузить изображение"
 
     override val lastUpdated = "Обновлено"
     override val yesterday = "Вчера"

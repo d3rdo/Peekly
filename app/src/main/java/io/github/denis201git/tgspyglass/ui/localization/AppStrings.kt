@@ -138,6 +138,8 @@ interface AppStrings {
     val retry: String
     val error: String
 
+    val imageLoadFailed: String
+
     val lastUpdated: String
     val yesterday: String
     val postCopied: String

@@ -86,6 +86,7 @@ object JapaneseStrings : AppStrings {
     override val adding = "追加中..."
     override val retry = "再試行"
     override val error = "エラー"
+    override val imageLoadFailed = "画像を読み込めませんでした"
 
     override val lastUpdated = "更新"
     override val yesterday = "昨日"

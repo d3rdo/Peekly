@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import io.github.denis201git.tgspyglass.data.database.entity.MessageEntity
 import io.github.denis201git.tgspyglass.data.database.relation.MessageWithMedia
@@ -44,6 +45,7 @@ interface MessageDao {
         channelTelegramId: String
     ): List<MessageWithMedia>
 
+    @Transaction
     @Query("""
     SELECT *
     FROM messages
@@ -56,11 +58,11 @@ interface MessageDao {
         AND versions.messageId = messages.messageId
     )
 """)
-    suspend fun getLatestMessagesInRange(
+    suspend fun getLatestMessagesWithMediaInRange(
         channelTelegramId: String,
         minMessageId: Int,
         maxMessageId: Int
-    ): List<MessageEntity>
+    ): List<MessageWithMedia>
 
     @Query("""
     SELECT *
