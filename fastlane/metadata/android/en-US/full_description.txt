@@ -1,32 +1,32 @@
-Peekly is an unofficial, free and open-source Android fork of TG Spyglass for browsing public Telegram channels. It reads public t.me/s/<channel> previews and stores messages locally. No Telegram account or API key is required.
+peekly is an unofficial, free and open-source android fork of tg spyglass for browsing public telegram channels. it reads public t.me/s/<channel> previews and stores messages locally. no telegram account or api key is required.
 
-Peekly is not affiliated with or endorsed by Telegram or the original TG Spyglass author.
+peekly is not affiliated with or endorsed by telegram or the original tg spyglass author.
 
-Features:
-- Add channels by t.me/... URL or username, with or without @
-- Batch import up to 30 channels with real progress and editable queue
-- Local message history with versions, edits and deleted markers
-- Media previews for photos, videos, documents and link previews
-- Full-screen photo viewer with pinch zoom, double-tap zoom and swipe-to-dismiss
-- Media visibility toggles for photos, videos and files
-- Export channel history to HTML and Markdown
-- Clickable links and long-press copy for message text
-- Themes: System, Light, Dark, AMOLED, Solarized Light/Dark, Gruvbox Light/Dark
-- Accent colors, text contrast, text alignment, 12/24-hour time format
-- Built-in fonts (Inter, Google Sans, PT Mono, Droid Sans Mono) and custom .ttf/.otf fonts
-- Font size setting
-- Compact and regular channel card views, custom channel order, channel avatars toggle
-- Channel folders with movable tabs (the first tab opens by default) and folder contents editor
-- English, Russian and Japanese interface
+features:
+- add channels by t.me/... url or username, with or without @
+- batch import up to 30 channels with real progress and editable queue
+- local message history with versions, edits and deleted markers
+- media previews for photos, videos, documents and link previews
+- full-screen photo viewer with pinch zoom, double-tap zoom and swipe-to-dismiss
+- media visibility toggles for photos, videos and files
+- export channel history to html and markdown
+- clickable links and long-press copy for message text
+- themes: system, light, dark, amoled, solarized light/dark, gruvbox light/dark
+- accent colors, text contrast, text alignment, 12/24-hour time format
+- built-in fonts (inter, google sans, pt mono, droid sans mono) and custom .ttf/.otf fonts
+- font size setting
+- compact and regular channel card views, custom channel order, channel avatars toggle
+- channel folders with movable tabs (the first tab opens by default) and folder contents editor
+- english, russian and japanese interface
 
-Privacy:
-- Channels, messages and settings are stored locally on your device.
-- The app only requests the INTERNET permission to read public previews and media.
-- No ads, analytics, Google Play Services or tracking.
+privacy:
+- channels, messages and settings are stored locally on your device.
+- the app only requests the internet permission to read public previews and media.
+- no ads, analytics, google play services or tracking.
 
-Limitations:
-- Public Telegram previews do not provide comments.
-- Large videos are unavailable in public previews; they are shown as "Media is too big" and cannot be played or downloaded.
-- Direct in-app download of document files is not implemented; file cards open the related post.
+limitations:
+- public telegram previews do not provide comments.
+- large videos are unavailable in public previews; they are shown as "media is too big" and cannot be played or downloaded.
+- direct in-app download of document files is not implemented; file cards open the related post.
 
-Source code and license: GPL-3.0-only. Original project: https://github.com/Denis201-Git/TGSpyglass
+source code and license: gpl-3.0-only. original project: https://github.com/Denis201-Git/TGSpyglass

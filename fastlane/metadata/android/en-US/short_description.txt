@@ -1,1 +1,1 @@
-Unofficial reader for public Telegram channels
+unofficial reader for public telegram channels

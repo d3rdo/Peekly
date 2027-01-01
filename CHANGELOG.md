@@ -1,28 +1,28 @@
-# Changelog
+# changelog
 
-## Peekly 1.3.0 (versionCode 5)
+## peekly 1.3.0 (versioncode 5)
 
-Крупное обновление форка: улучшен список каналов, добавлены темы и настройки, переработаны анимации и просмотр фото.
+major fork update: improved channel list, added themes and settings, reworked animations and photo viewer.
 
-## Главное
-- Карточки каналов: `Название (@username)` в одной строке, выравнивание аватарки по верху названия, уменьшены отступы между карточками и сообщениями.
-- Компактный вид каналов (по умолчанию включён) и обычный вид; настройка показа аватарок.
-- Пользовательский порядок каналов (drag-and-drop в настройках, плавные анимации перетаскивания, автопрокрутка) и настройка «Порядок каналов» с пояснением, что он относится к папке «Все».
-- Папки: вкладка «Все» тоже перемещается; первая вкладка открывается по умолчанию; управление составом папок перенесено в настройки; с главной убрана иконка папки на карточке.
-- Новые темы: Gruvbox Light/Dark; новые акценты: Gray и White.
-- Полностью переработана смена темы: синхронная плавная анимация всей сцены (включая шапку и системные бары), устранены белые вспышки в AMOLED.
-- `AddChannelDialog`: истинный чёрный фон в AMOLED и плавное появление.
-- Уведомления/меню: исправлено закрытие шторки настроек при резком свайпе вверх; жесты шторок возвращены.
-- Даты: `Updated` / `Обновлено` / `更新`, компактная строка без разделителя `·`.
-- Настройка размера шрифта (75–150%).
-- Просмотр фото: полноэкранный edge-to-edge, pinch-zoom, панорамирование, двойной тап (2.5× и обратно).
-- Итоги импорта через запятую: `Added: 3, Skipped: 0, Errors: 0`.
-- Холодный старт сразу открывает основную вкладку без мелькания «Все».
+## highlights
+- channel cards: `name (@username)` on one line, avatar aligned to the top of the title, reduced spacing between cards and messages.
+- compact channel view (enabled by default) and regular view; avatar visibility setting.
+- custom channel order (drag-and-drop in settings, smooth drag animations, autoscroll) and a "channel order" setting explaining that it applies to the "all" folder.
+- folders: the "all" tab can also be moved; the first tab opens by default; folder contents management moved to settings; folder icon removed from the home channel card.
+- new themes: gruvbox light/dark; new accents: gray and white.
+- fully reworked theme transition: synchronized smooth animation of the whole scene (including top bar and system bars), no white flashes in amoled.
+- `AddChannelDialog`: true black background in amoled and smooth appearance.
+- notices/menus: fixed settings sheet closing on a sharp swipe up; sheet gestures restored.
+- dates: `updated` / localized variants, compact line without the `·` separator.
+- font size setting (75–150%).
+- photo viewer: full-screen edge-to-edge, pinch zoom, pan, double tap (2.5× and back).
+- import summary with commas: `added: 3, skipped: 0, errors: 0`.
+- cold start opens the main tab immediately without flashing "all".
 
-## Техническое
-- Room v11 с экспортом схем в `app/schemas`: v9 → v10 (`channels.sortOrder`), v10 → v11 (индексы).
-- Улучшена производительность: кэширование схемы/типографики/дат, один Room-flow каналов, оптимизация `linkify`, baseline profile.
-- Безопасность: проверка схем внешних ссылок и медиа-URL, `usesCleartextTraffic=false`, ограничения парсера шрифтов.
-- Приложение переименовано в **Peekly**; package/applicationId: `haruki.peekly` (debug `haruki.peekly.fork`).
-- Kotlin unit-тесты и Go-тесты проходят.
-- В репозиторий включён `app/libs/mobile.aar` для сборки без Go/NDK.
+## technical
+- room v11 with exported schemas in `app/schemas`: v9 → v10 (`channels.sortOrder`), v10 → v11 (indexes).
+- performance improvements: scheme/typography/date caching, a single room flow for channels, `linkify` optimization, baseline profile.
+- security: external link and media url scheme validation, `usesCleartextTraffic=false`, font parser limits.
+- app renamed to **peekly**; package/applicationid: `haruki.peekly` (debug `haruki.peekly.fork`).
+- kotlin unit tests and go tests pass.
+- `app/libs/mobile.aar` is included in the repository for building without go/ndk.
