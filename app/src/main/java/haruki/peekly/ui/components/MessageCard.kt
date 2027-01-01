@@ -467,8 +467,8 @@ fun MessageCard(
         tween<androidx.compose.ui.graphics.Color>(durationMillis = 180)
     }
 
-    // A single animated color covers both message styles: previously two
-    // animateColorAsState animations ran for every card even though only one
+    // a single animated color covers both message styles: previously two
+    // animatecolorasstate animations ran for every card even though only one
     // container color is ever used.
     val containerColor by animateColorAsState(
         targetValue = when {

@@ -80,8 +80,8 @@ fun applyImportFolder(
 ): Channel = channel.copy(folderId = targetFolderId)
 
 /**
- * Tab order shown on the main screen and in folder settings.
- * `null` represents the virtual "All" tab; folders keep their sortOrder.
+ * tab order shown on the main screen and in folder settings.
+ * `null` represents the virtual "all" tab; folders keep their sortorder.
  */
 fun buildFolderTabOrder(
     folders: List<Folder>,

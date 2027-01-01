@@ -133,7 +133,7 @@ class FolderLogicTest {
             listOf(1L, 2L, null),
             buildFolderTabOrder(folders, allFolderOrder = 2)
         )
-        // Out-of-range values are clamped to the valid positions.
+        // out-of-range values are clamped to the valid positions.
         assertEquals(
             listOf(1L, 2L, null),
             buildFolderTabOrder(folders, allFolderOrder = 99)

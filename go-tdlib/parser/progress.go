@@ -5,7 +5,7 @@ import (
 	"sync"
 )
 
-// Progress describes the current parse operation. It is intentionally
+// progress describes the current parse operation. it is intentionally
 // package-scoped because only one channel import can run at a time.
 type Progress struct {
 	Stage    string  `json:"stage"`
@@ -34,7 +34,7 @@ func setProgress(value Progress) {
 func SetProgressFetching(page int, messages int) {
 	fraction := 0.04
 	if page > 0 {
-		// We cannot know the total number of preview pages in advance, so use
+		// we cannot know the total number of preview pages in advance, so use
 		// a smooth curve driven by the number of pages actually fetched.
 		fraction += 0.86 * (1 - math.Exp(-0.55*float64(page)))
 	}

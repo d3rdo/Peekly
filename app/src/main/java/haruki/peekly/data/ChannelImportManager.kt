@@ -329,7 +329,7 @@ object ChannelImportManager {
     }
 
     /**
-     * Adds channels typed while an import is running. Only pending items are
+     * adds channels typed while an import is running. only pending items are
      * appended, preserving the sequential processing guarantee.
      */
     fun enqueue(

@@ -1,4 +1,4 @@
-// Package parser scrapes public Telegram channel preview pages
+// package parser scrapes public telegram channel preview pages
 // (e.g. https://t.me/s/<channel>) and extracts structured messages.
 package parser
 
@@ -123,7 +123,7 @@ func parseResultUntil(url string, latestKnownMessageID int, pageLimit int) (*Par
 				return nil, err
 			}
 
-			// A failed deep-history page must not discard already parsed posts.
+			// a failed deep-history page must not discard already parsed posts.
 			break
 		}
 

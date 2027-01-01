@@ -62,12 +62,12 @@ class ChannelOrderLogicTest {
             channel("a", sortOrder = 0),
             channel("b", sortOrder = 3)
         )))
-        // Gaps after deletions are allowed; append still uses max + 1.
+        // gaps after deletions are allowed; append still uses max + 1.
         assertEquals(10, nextChannelSortOrder(listOf(
             channel("a", sortOrder = 2),
             channel("b", sortOrder = 9)
         )))
-        // Large existing values still get max + 1.
+        // large existing values still get max + 1.
         assertEquals(50_001, nextChannelSortOrder(listOf(
             channel("a", sortOrder = 50_000)
         )))

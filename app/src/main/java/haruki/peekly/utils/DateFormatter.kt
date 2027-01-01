@@ -109,8 +109,8 @@ fun formatNumericDate(
 }
 
 /**
- * Compact relative date for update timestamps:
- * today -> time, yesterday -> Yesterday, older -> localized date.
+ * compact relative date for update timestamps:
+ * today -> time, yesterday -> yesterday, older -> localized date.
  */
 fun formatRelativeDate(
     date: String,
@@ -130,7 +130,7 @@ fun formatRelativeDate(
 }
 
 /**
- * Localized date and time for the last channel publication.
+ * localized date and time for the last channel publication.
  */
 fun formatPostDateTime(
     date: String,
@@ -145,8 +145,8 @@ fun formatPostDateTime(
 }
 
 /**
- * Message metadata:
- * today -> time, yesterday -> Yesterday + time, older -> localized date + time.
+ * message metadata:
+ * today -> time, yesterday -> yesterday + time, older -> localized date + time.
  */
 fun formatMessageDate(
     date: String,
@@ -171,8 +171,8 @@ fun formatMessageDate(
 }
 
 /**
- * Single-line metadata used by compact channel cards:
- * "<last post date/time> Updated: <relative update value>".
+ * single-line metadata used by compact channel cards:
+ * "<last post date/time> updated: <relative update value>".
  */
 fun formatCompactChannelMetadata(
     lastPostAt: String,

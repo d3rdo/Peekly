@@ -1,19 +1,19 @@
-# Keep rules for Peekly
+# keep rules for peekly
 -keep class haruki.peekly.model.** { *; }
 -keepattributes Signature, InnerClasses, EnclosingMethod
 
-# Room
+# room
 -keep class androidx.room.** { *; }
 -keep class * extends androidx.room.RoomDatabase { *; }
 
 # kotlinx.serialization
 -keep class kotlinx.serialization.** { *; }
 
-# Go (gomobile)
+# go (gomobile)
 -keep class go.** { *; }
 -keep class mobile.** { *; }
 
-# Strip Log.d in release (PII)
+# strip log.d in release (pii)
 -assumenosideeffects class android.util.Log {
     public static boolean isLoggable(java.lang.String, int);
     public static int d(java.lang.String, java.lang.String);

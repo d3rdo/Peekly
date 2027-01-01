@@ -165,7 +165,7 @@ abstract class AppDatabase : RoomDatabase() {
                 db.execSQL(
                     "ALTER TABLE channels ADD COLUMN sortOrder INTEGER NOT NULL DEFAULT 0"
                 )
-                // Keep the existing alphabetical channel order after upgrading.
+                // keep the existing alphabetical channel order after upgrading.
                 db.execSQL(
                     "UPDATE channels SET sortOrder = (" +
                         "SELECT COUNT(*) FROM channels AS other " +

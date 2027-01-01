@@ -16,7 +16,7 @@ func (Parser) ParseChannelIncremental(url string, latestKnownMessageID int, page
 	return marshalResult(parser.ParseWithInfoUntil(url, latestKnownMessageID, pageLimit))
 }
 
-// ParseProgress returns a JSON snapshot of the current parse operation.
+// parseprogress returns a json snapshot of the current parse operation.
 func (Parser) ParseProgress() string {
 	output, err := json.Marshal(parser.CurrentProgress())
 	if err != nil {

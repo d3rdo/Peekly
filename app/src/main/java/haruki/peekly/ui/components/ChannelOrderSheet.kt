@@ -103,9 +103,9 @@ fun ChannelOrderSheet(
         val currentIndex = ordered.indexOfFirst { it.telegramId == activeId }
         if (currentIndex < 0) return
 
-        // Logical position is derived from the accumulated drag distance
-        // (finger movement + autoscroll) relative to the start slot. This is
-        // independent of LazyColumn re-anchoring while items are reordered.
+        // logical position is derived from the accumulated drag distance
+        // (finger movement + autoscroll) relative to the start slot. this is
+        // independent of lazycolumn re-anchoring while items are reordered.
         val rowsMoved = floor(dragDistanceY / rowHeightPx).toInt()
         val targetIndex = (dragStartIndex + rowsMoved)
             .coerceIn(0, ordered.lastIndex)
@@ -114,9 +114,9 @@ fun ChannelOrderSheet(
             val anchorOffset = listState.firstVisibleItemScrollOffset
             val moved = ordered.removeAt(currentIndex)
             ordered.add(targetIndex, moved)
-            // LazyColumn normally keeps the first visible item key anchored,
+            // lazycolumn normally keeps the first visible item key anchored,
             // which would scroll the viewport when the first row is dragged.
-            // Restore the logical viewport position instead.
+            // restore the logical viewport position instead.
             listState.requestScrollToItem(anchorIndex, anchorOffset)
         }
     }
@@ -179,7 +179,7 @@ fun ChannelOrderSheet(
         if (draggingId != null) return@LaunchedEffect
         val newIds = channels.map { it.telegramId }
         if (hasPendingReorder) {
-            // Wait for Room to publish the order we just saved instead of
+            // wait for room to publish the order we just saved instead of
             // briefly snapping back to the previous emission.
             if (newIds == ordered.map { it.telegramId }) {
                 hasPendingReorder = false

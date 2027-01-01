@@ -26,8 +26,8 @@ import haruki.peekly.viewmodel.ThemeViewModel
 class MainActivity : ComponentActivity() {
 
     private fun applyInitialTheme() {
-        // Read the tiny synchronous cache instead of blocking the main thread
-        // on DataStore. DataStore is still the source of truth in Compose.
+        // read the tiny synchronous cache instead of blocking the main thread
+        // on datastore. datastore is still the source of truth in compose.
         val theme = ThemeCache.readTheme(applicationContext)
 
         setTheme(

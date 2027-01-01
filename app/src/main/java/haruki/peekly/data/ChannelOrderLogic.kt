@@ -3,8 +3,8 @@ package haruki.peekly.data
 import haruki.peekly.model.Channel
 
 /**
- * Channel list sorting shared by Room queries and pure unit tests:
- * custom sortOrder first, then name as a deterministic tie-breaker.
+ * channel list sorting shared by room queries and pure unit tests:
+ * custom sortorder first, then name as a deterministic tie-breaker.
  */
 fun sortChannels(channels: List<Channel>): List<Channel> =
     channels.sortedWith(
@@ -14,7 +14,7 @@ fun sortChannels(channels: List<Channel>): List<Channel> =
     )
 
 /**
- * Assigns 0..n-1 in the current alphabetical order. Used by the
+ * assigns 0..n-1 in the current alphabetical order. used by the
  * 9 -> 10 database migration semantics and by tests.
  */
 fun assignAlphabeticalChannelOrder(channels: List<Channel>): List<Channel> =
@@ -23,7 +23,7 @@ fun assignAlphabeticalChannelOrder(channels: List<Channel>): List<Channel> =
         .mapIndexed { index, channel -> channel.copy(sortOrder = index) }
 
 /**
- * Re-indexes channels in their current sort order (0..n-1).
+ * re-indexes channels in their current sort order (0..n-1).
  */
 fun normalizeChannelOrder(channels: List<Channel>): List<Channel> =
     sortChannels(channels).mapIndexed { index, channel ->
@@ -31,9 +31,9 @@ fun normalizeChannelOrder(channels: List<Channel>): List<Channel> =
     }
 
 /**
- * Next sortOrder for a newly added channel: appended to the end.
- * Large values (e.g. after many deletions) are supported; callers that
- * detect Int.MAX_VALUE compact the order first.
+ * next sortorder for a newly added channel: appended to the end.
+ * large values (e.g. after many deletions) are supported; callers that
+ * detect int.max_value compact the order first.
  */
 fun nextChannelSortOrder(channels: List<Channel>): Int {
     val max = channels.maxOfOrNull { it.sortOrder } ?: -1
@@ -41,9 +41,9 @@ fun nextChannelSortOrder(channels: List<Channel>): Int {
 }
 
 /**
- * Applies a user drag-and-drop order. Known ids are placed first in the
+ * applies a user drag-and-drop order. known ids are placed first in the
  * requested order, unknown ids are ignored and any omitted channels keep
- * their relative position at the end. Result is re-indexed 0..n-1.
+ * their relative position at the end. result is re-indexed 0..n-1.
  */
 fun reorderChannelOrder(
     channels: List<Channel>,

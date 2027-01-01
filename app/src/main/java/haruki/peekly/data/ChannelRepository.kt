@@ -105,9 +105,9 @@ object ChannelRepository {
     }
 
     /**
-     * Saves a user-defined channel order in a single transaction.
-     * Every channel is re-indexed 0..n-1, which also normalizes gaps
-     * and very large sortOrder values after deletions.
+     * saves a user-defined channel order in a single transaction.
+     * every channel is re-indexed 0..n-1, which also normalizes gaps
+     * and very large sortorder values after deletions.
      */
     suspend fun reorderChannels(orderedIds: List<String>): Boolean {
         val database = AppDatabaseProvider.get()

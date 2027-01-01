@@ -9,14 +9,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Generates the main baseline profile for the release build by walking
+ * generates the main baseline profile for the release build by walking
  * through the most common user flows on a connected device/emulator:
  * cold start -> channel list scroll -> channel feed scroll -> back ->
  * settings -> theme sheet -> scroll.
  *
- * Run with:
- *   ./gradlew :app:generateReleaseBaselineProfile \
- *       -Pandroid.testInstrumentationRunnerArguments.class=haruki.peekly.baselineprofile.BaselineProfileGenerator
+ * run with:
+ *   ./gradlew :app:generatereleasebaselineprofile \
+ *       -pandroid.testinstrumentationrunnerarguments.class=haruki.peekly.baselineprofile.baselineprofilegenerator
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
@@ -33,18 +33,18 @@ class BaselineProfileGenerator {
             val width = device.displayWidth
             val height = device.displayHeight
 
-            // Scroll the channel list (All tab).
+            // scroll the channel list (all tab).
             repeat(3) {
                 device.swipe(width / 2, height * 3 / 4, width / 2, height / 4, 20)
                 device.waitForIdle()
             }
-            // Scroll back to the top.
+            // scroll back to the top.
             repeat(3) {
                 device.swipe(width / 2, height / 4, width / 2, height * 3 / 4, 20)
                 device.waitForIdle()
             }
 
-            // Open the first channel card if present.
+            // open the first channel card if present.
             device.click(width / 2, (height * 0.22f).toInt())
             device.waitForIdle()
             repeat(4) {
@@ -56,11 +56,11 @@ class BaselineProfileGenerator {
                 device.waitForIdle()
             }
 
-            // Back to the channel list (system back).
+            // back to the channel list (system back).
             device.pressBack()
             device.waitForIdle()
 
-            // Open settings via the top-right action.
+            // open settings via the top-right action.
             clickByDescOrFallback("Settings", width * 0.92f, height * 0.07f)
             device.waitForIdle()
 
@@ -73,13 +73,13 @@ class BaselineProfileGenerator {
                 device.waitForIdle()
             }
 
-            // Open the Appearance (theme) sheet, let it settle, close it.
+            // open the appearance (theme) sheet, let it settle, close it.
             clickByTextOrFallback("Appearance", width / 2f, height * 0.14f)
             device.waitForIdle()
             device.pressBack()
             device.waitForIdle()
 
-            // Open the Accent color sheet, let it settle, close it.
+            // open the accent color sheet, let it settle, close it.
             clickByTextOrFallback("Accent color", width / 2f, height * 0.20f)
             device.waitForIdle()
             device.pressBack()

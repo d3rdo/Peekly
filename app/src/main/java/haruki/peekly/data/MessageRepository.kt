@@ -195,8 +195,8 @@ object MessageRepository {
             .map { it.messageId }
             .toSet()
 
-        // Fetch the latest stored version (with media) for the whole parsed
-        // range in one transaction instead of querying per message (N+1).
+        // fetch the latest stored version (with media) for the whole parsed
+        // range in one transaction instead of querying per message (n+1).
         val currentMessages = messageDao.getLatestMessagesWithMediaInRange(
             channelTelegramId = channelTelegramId,
             minMessageId = parserMessages.minOf { it.messageId },

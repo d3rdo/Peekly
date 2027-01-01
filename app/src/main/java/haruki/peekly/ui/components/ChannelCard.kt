@@ -98,7 +98,7 @@ fun ChannelCard(
     val innerVerticalPadding = if (compact) 6.dp else 10.dp
     val avatarSize = if (compact) 36.dp else 52.dp
     val avatarSpacing = if (compact) 8.dp else 12.dp
-    // titleMedium has leading above the glyphs; shift the avatar down so its
+    // titlemedium has leading above the glyphs; shift the avatar down so its
     // top edge lines up with the visible top of the channel title.
     val avatarTopPadding = (
         MaterialTheme.typography.titleMedium.fontSize.value / 16f * 5f

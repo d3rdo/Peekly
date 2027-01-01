@@ -163,10 +163,10 @@ private fun animateThemeColors(
     targetScheme: ColorScheme,
     targetSuccess: Color
 ): AnimatedThemeColors {
-    // ColorScheme does not implement structural equality, and appColorScheme()
-    // produces a fresh instance on every recomposition. Using the color
+    // colorscheme does not implement structural equality, and appcolorscheme()
+    // produces a fresh instance on every recomposition. using the color
     // signature as the animation key avoids restarting on every frame, while
-    // a single Animatable drives the whole scene (background, cards, TopAppBar,
+    // a single animatable drives the whole scene (background, cards, topappbar,
     // dialogs and system bars) so everything transitions in sync.
     val targetSignature = remember(targetScheme, targetSuccess) {
         targetScheme.signature() + targetSuccess
@@ -280,9 +280,9 @@ fun PeeklyTheme(
     val view = LocalView.current
     val window = (view.context as? Activity)?.window
 
-    // Keep the native window background in sync with the target theme so
+    // keep the native window background in sync with the target theme so
     // navigation transitions and dialogs never reveal a stale (e.g. white)
-    // backdrop in dark/AMOLED themes.
+    // backdrop in dark/amoled themes.
     val targetBackground = targetScheme.background
     LaunchedEffect(targetBackground) {
         window?.setBackgroundDrawable(ColorDrawable(targetBackground.toArgb()))
@@ -304,7 +304,7 @@ fun PeeklyTheme(
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
             systemBarState.backgroundArgb != backgroundArgb
         ) {
-            // Pre-API 29 devices paint a window scrim on system bars; keep it
+            // pre-api 29 devices paint a window scrim on system bars; keep it
             // in lockstep with the animated theme background.
             @Suppress("DEPRECATION")
             activityWindow.statusBarColor = backgroundArgb

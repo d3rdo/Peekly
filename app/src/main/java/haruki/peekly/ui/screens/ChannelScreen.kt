@@ -193,7 +193,7 @@ fun ChannelScreen(
             ) {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    // Transparent container: the Box above paints the animated
+                    // transparent container: the box above paints the animated
                     // scheme background synchronously with the rest of the screen.
                     containerColor = Color.Transparent,
                     scrolledContainerColor = Color.Transparent,

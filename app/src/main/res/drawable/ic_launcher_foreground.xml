@@ -5,8 +5,8 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Magnifying glass sits under the mascot -->
-    <!-- Magnifying glass handle (radial, perpendicular to the rim) -->
+    <!-- magnifying glass sits under the mascot -->
+    <!-- magnifying glass handle (radial, perpendicular to the rim) -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFFFF"
@@ -16,7 +16,7 @@
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M84.48,67.48 A4,4 0 1,0 76.48,67.48 A4,4 0 1,0 84.48,67.48 Z" />
-    <!-- Magnifying glass round lens -->
+    <!-- magnifying glass round lens -->
     <path android:pathData="M80.5,44.5 A23,23 0 1,0 34.5,44.5 A23,23 0 1,0 80.5,44.5 Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -42,7 +42,7 @@
         android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:pathData="M42.18,38.93 A16.3,16.3 0 0,1 53.28,28.76" />
-    <!-- Mascot on top of the magnifying glass -->
+    <!-- mascot on top of the magnifying glass -->
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M16,98 C13,87 15,73 23,64 C28,58 36,54 44,55.5 C50,56.5 55,60.5 59.5,66.5 C62.5,70.5 66,74.5 70.5,77.5 C75.5,80.5 79.5,85 81.5,91 C83,95.5 80,98 75.5,96.5 C71.5,95.2 68.5,97.8 64.5,96.5 C60.5,95.2 57,97.8 53,96.5 C49,95.2 45.5,97.8 41.5,96.5 C37.5,95.2 34,97.8 30,96.5 C26,95.2 23,97.8 19.5,96.5 Z" />

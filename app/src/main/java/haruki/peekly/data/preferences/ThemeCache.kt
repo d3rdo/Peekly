@@ -6,14 +6,14 @@ import haruki.peekly.ui.theme.AppTheme
 import haruki.peekly.ui.theme.TextContrast
 
 /**
- * Tiny synchronous mirror of the appearance settings needed before Compose
- * (and before DataStore can be read): the splash window theme and the initial
- * ThemeViewModel state. DataStore remains the source of truth; this cache is
+ * tiny synchronous mirror of the appearance settings needed before compose
+ * (and before datastore can be read): the splash window theme and the initial
+ * themeviewmodel state. datastore remains the source of truth; this cache is
  * updated on every theme/accent/contrast change and on startup.
  *
- * Plain SharedPreferences are used here deliberately: this is a small,
+ * plain sharedpreferences are used here deliberately: this is a small,
  * read-on-startup file, and reading it synchronously does not block on
- * DataStore's coroutine/file initialization (no runBlocking on the main
+ * datastore's coroutine/file initialization (no runblocking on the main
  * thread at cold start).
  */
 object ThemeCache {

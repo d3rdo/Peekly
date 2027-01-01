@@ -38,8 +38,8 @@ class PeeklyApplication : Application() {
         val db = database
         AppDatabaseProvider.initialize(db)
 
-        // Open SQLite and validate the schema off the main thread while the
-        // activity is starting, so the first ChannelsScreen flows do not pay
+        // open sqlite and validate the schema off the main thread while the
+        // activity is starting, so the first channelsscreen flows do not pay
         // the full database-open cost.
         warmUpScope.launch {
             runCatching { db.openHelper.writableDatabase }

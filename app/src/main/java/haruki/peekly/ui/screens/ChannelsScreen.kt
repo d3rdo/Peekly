@@ -161,9 +161,9 @@ fun ChannelsScreen(
         }
     }
 
-    // First-launch reveal: wait for both Room flows, then fade/slide the tabs
-    // and the channel list in together. The flag is saveable so returning from
-    // Settings or a channel (or rotating) does not replay the animation.
+    // first-launch reveal: wait for both room flows, then fade/slide the tabs
+    // and the channel list in together. the flag is saveable so returning from
+    // settings or a channel (or rotating) does not replay the animation.
     val reveal = remember {
         Animatable(if (hasPlayedReveal) 1f else 0f)
     }
@@ -247,10 +247,10 @@ fun ChannelsScreen(
                             )
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
-                            // Keep the TopAppBar container transparent: Material3
+                            // keep the topappbar container transparent: material3
                             // animates its container color separately from the
                             // animated app color scheme, which desynchronized the
-                            // header during theme transitions. The parent Column
+                            // header during theme transitions. the parent column
                             // paints the background directly from the scheme.
                             containerColor = Color.Transparent,
                             scrolledContainerColor = Color.Transparent,
@@ -356,9 +356,9 @@ fun ChannelsScreen(
                     contentPadding = PaddingValues(bottom = 168.dp)
                 ) {
                     if (!contentReady) {
-                        // Wait for Room (folders + channels) so the configured
+                        // wait for room (folders + channels) so the configured
                         // main tab and first cards are revealed together
-                        // instead of flashing "All" or an empty list.
+                        // instead of flashing "all" or an empty list.
                     } else if (channels.isEmpty() && activeFolderId != null) {
                         item(key = "empty-folder") {
                             Box(

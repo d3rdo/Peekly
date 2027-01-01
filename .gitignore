@@ -1,4 +1,4 @@
-# Gradle / Android build outputs
+# gradle / android build outputs
 *.iml
 .gradle/
 .kotlin/
@@ -11,22 +11,21 @@ app/build/
 .cxx/
 .idea/
 
-# Local/personal files
+# local files
 models.md
 report.txt
 *.hprof
 
-# Signing secrets — never commit
+# signing secrets - never commit
 *.jks
 *.keystore
 keystore.properties
 *.p12
 *.pfx
 
-# Go build artifacts
+# go build artifacts
 go-tdlib/tgparser
 app/libs/mobile-sources.jar
 
-# NOTE: app/libs/mobile.aar is committed intentionally so the project
-# builds without Go/NDK; rebuild it with ./build-aar.sh if Go code changes.
-
+# note: app/libs/mobile.aar is committed intentionally so the project
+# builds without go/ndk; rebuild it with ./build-aar.sh if go code changes.

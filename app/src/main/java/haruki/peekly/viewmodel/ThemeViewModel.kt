@@ -37,9 +37,9 @@ class ThemeViewModel(
     )
 
     /**
-     * One shared DataStore collector for the whole theme/preferences file.
-     * Every exposed StateFlow below is derived from this single stream, so
-     * screens collecting different fields do not each re-read DataStore.
+     * one shared datastore collector for the whole theme/preferences file.
+     * every exposed stateflow below is derived from this single stream, so
+     * screens collecting different fields do not each re-read datastore.
      */
     private val settings: StateFlow<ThemeSettings> = preferences.settings.stateIn(
         viewModelScope,
@@ -112,8 +112,8 @@ class ThemeViewModel(
             CustomFontManager.migrateLegacyFont(application)?.let { entry ->
                 preferences.migrateLegacyCustomFont(entry)
             }
-            // Backfill the synchronous splash cache for installs created
-            // before the cache existed, and keep it aligned with DataStore.
+            // backfill the synchronous splash cache for installs created
+            // before the cache existed, and keep it aligned with datastore.
             val current = preferences.settings.first()
             ThemeCache.writeSnapshot(
                 application,

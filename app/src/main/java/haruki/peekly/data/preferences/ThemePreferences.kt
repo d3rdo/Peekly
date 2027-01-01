@@ -72,9 +72,9 @@ class ThemePreferences(
     private val compactDefaultAppliedKey = booleanPreferencesKey("compact_channel_cards_default_v2")
 
     /**
-     * Single mapped flow over the DataStore preferences file. Screens and the
-     * ThemeViewModel derive their individual settings from this one stream
-     * instead of each creating a separate DataStore collector.
+     * single mapped flow over the datastore preferences file. screens and the
+     * themeviewmodel derive their individual settings from this one stream
+     * instead of each creating a separate datastore collector.
      */
     val settings: Flow<ThemeSettings> = context.dataStore.data.map { preferences ->
         ThemeSettings(
@@ -257,8 +257,8 @@ class ThemePreferences(
     }
 
     /**
-     * Makes the compact channel list the primary view once on upgrade.
-     * Later explicit user choices are preserved.
+     * makes the compact channel list the primary view once on upgrade.
+     * later explicit user choices are preserved.
      */
     suspend fun applyCompactChannelCardsDefaultOnce() {
         context.dataStore.edit { preferences ->

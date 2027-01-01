@@ -7,7 +7,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Generates startup rules for the baseline profile. Kept separate from the
+ * generates startup rules for the baseline profile. kept separate from the
  * scrolling journey so only cold-start code lands in the startup profile.
  */
 @RunWith(AndroidJUnit4::class)

@@ -42,10 +42,10 @@ import haruki.peekly.ui.screens.SettingsScreen
 private const val ScreenTransitionDurationMs = 300
 private const val ScreenTransitionSlideFraction = 0.25f
 
-// Forward navigation keeps the outgoing screen visible while the incoming
+// forward navigation keeps the outgoing screen visible while the incoming
 // screen slides/fades in, instead of fading the outgoing screen out first
 // (which used to reveal the empty window background and made the transition
-// feel abrupt). Both screens move a quarter of the width in sync with a
+// feel abrupt). both screens move a quarter of the width in sync with a
 // gentle cross-fade.
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.screenEnterForward(): EnterTransition =
     slideIntoContainer(

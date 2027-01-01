@@ -1,4 +1,4 @@
-name: Android tests
+name: android tests
 
 on:
   push:
@@ -14,5 +14,5 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v4
-      - name: Unit tests and debug build
+      - name: unit tests and debug build
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain

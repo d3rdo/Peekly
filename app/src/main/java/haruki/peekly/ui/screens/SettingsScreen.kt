@@ -218,8 +218,8 @@ fun SettingsScreen(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        // Transparent container avoids Material3's internal
-                        // container color animation; this Box paints the
+                        // transparent container avoids material3's internal
+                        // container color animation; this box paints the
                         // animated scheme background in sync with the content.
                         containerColor = Color.Transparent,
                         scrolledContainerColor = Color.Transparent,
@@ -460,8 +460,8 @@ fun SettingsScreen(
     }
 
     if (showAccentDialog) {
-        // Only needed for the accent preview swatches; compute it when the
-        // sheet opens instead of on every entry to Settings.
+        // only needed for the accent preview swatches; compute it when the
+        // sheet opens instead of on every entry to settings.
         val dynamicPrimary = remember(currentTheme, systemDark) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                 !isSolarizedTheme(currentTheme) &&

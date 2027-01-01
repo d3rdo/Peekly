@@ -86,7 +86,7 @@ object FolderRepository {
             val folder = database.folderDao().getById(id)
                 ?: return@withTransaction false
 
-            // Channels are never deleted with a folder: they become unfiled.
+            // channels are never deleted with a folder: they become unfiled.
             database.channelDao().clearFolder(id)
             database.folderDao().delete(folder)
 
@@ -101,9 +101,9 @@ object FolderRepository {
     }
 
     /**
-     * Persists the folder-only part of the combined tab order (All is stored
-     * separately in preferences). Unknown ids are ignored, omitted folders keep
-     * their relative position at the end. Re-indexes 0..n-1 in one transaction.
+     * persists the folder-only part of the combined tab order (all is stored
+     * separately in preferences). unknown ids are ignored, omitted folders keep
+     * their relative position at the end. re-indexes 0..n-1 in one transaction.
      */
     suspend fun updateFolderOrder(
         orderedFolderIds: List<Long>
