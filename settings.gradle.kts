@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Peekly"
+rootProject.name = "peekly"
 include(":app")
 include(":baselineprofile")
