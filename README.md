@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="peekly logo" width="128" height="128">
+</p>
+
 # peekly
 
 peekly is an unofficial, free and open-source android app for browsing public telegram channels. it reads public `t.me/s/<channel>` previews and stores messages locally. no telegram account or api key is required.
